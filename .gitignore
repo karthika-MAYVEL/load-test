@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Test result outputs
+results/**/*.json
+results/**/*.raw.json
+results/**/*.log
+results/**/*.html
+results/**/*.pdf
+results/**/*.csv
+results/**/REPORT.md
+results/**/_interrupted
+results/_archive/
+
+# Keep the report-builder script
+!results/**/build-report.mjs
+
+# Env / local config
+.env
+.env.local
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

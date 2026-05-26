@@ -1,0 +1,22 @@
+[
+  {
+    "email": "karthikamantharasalam+101@gmail.com",
+    "password": "Testing@123",
+    "note": "Load-test user #1. Same tenant as primary."
+  },
+  {
+    "email": "karthikamantharasalam+105@gmail.com",
+    "password": "Testing@123",
+    "note": "Load-test user #2. Same tenant as primary."
+  },
+  {
+    "email": "karthikamantharasalam+103@gmail.com",
+    "password": "Testing@123",
+    "note": "Load-test user #3. Same tenant as primary."
+  },
+  {
+    "email": "karthikamantharasalam+104@gmail.com",
+    "password": "Testing@123",
+    "note": "Load-test user #4. Same tenant as primary."
+  }
+]

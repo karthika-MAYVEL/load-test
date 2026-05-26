@@ -1,0 +1,46 @@
+# k6 -> InfluxDB -> Grafana stack for visualizing seyo load tests.
+#
+# Usage:
+#   docker compose up -d            # start InfluxDB + Grafana
+#   # ...then run k6 with: --out influxdb=http://localhost:8086/k6
+#   docker compose down             # stop
+#   docker compose down -v          # stop + wipe metrics
+#
+# Grafana is at http://localhost:3001 (admin / admin).
+# The "k6 Load Testing Results" dashboard is auto-provisioned.
+
+services:
+  influxdb:
+    image: influxdb:1.8
+    container_name: seyo-loadtest-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      INFLUXDB_DB: k6
+      INFLUXDB_HTTP_AUTH_ENABLED: "false"
+    volumes:
+      - influxdb-data:/var/lib/influxdb
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: seyo-loadtest-grafana
+    depends_on:
+      - influxdb
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_INSTALL_PLUGINS: ""
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    restart: unless-stopped
+
+volumes:
+  influxdb-data:
+  grafana-data:
